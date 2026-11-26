@@ -110,6 +110,75 @@ class ADOdbTestCase extends TestCase
         'set' => false
     ];
 
+    /**
+     * Global setup for the test class
+     *
+     * @return void
+     */
+    public function logTestStart(string $class): void
+    {
+        $db = $GLOBALS['ADOdbConnection'];
+        if ($db->debug) {
+            $c = explode('\\', $class);
+            $topClass = array_pop($c);
+            $db->log(
+                sprintf(
+                    '%s Test In Class %s Begins %s',
+                    str_repeat('-', 20),
+                    $topClass,
+                    str_repeat('-', 20)
+                )
+            );
+        }
+    }
+
+
+    /**
+     * Set up the test environment
+     *
+     * @return void
+     */
+    public function setup(): void
+    {
+
+        global $ADODB_FETCH_MODE;
+
+        $this->logTestStart(get_class($this));
+
+        $this->adoDriver      = $GLOBALS['ADOdriver'];
+
+        if ($this->createNewConnection) {
+            $this->db             = $this->establishDatabaseConnector();
+            $this->dataDictionary = NewDataDictionary($this->db);
+        } else {
+            $this->db             = $GLOBALS['ADOdbConnection'];
+            if ($GLOBALS['ADOdataDictionary']) {
+                $this->dataDictionary = $GLOBALS['ADOdataDictionary'];
+            }
+        }
+
+        /*
+        * Ensure that the schema cache is flushed for each test.
+        */
+        $this->db->cachedSchemaFlush = true;
+
+        $GLOBALS['testTableName']   = $this->testTableName;
+        $GLOBALS['testIndexName1']  = $this->testIndexName1;
+        $GLOBALS['testIndexName2']  = $this->testIndexName2;
+
+        $ADODB_FETCH_MODE = 0;
+        $this->db->fetchMode = false;
+    }
+
+    /**
+     * Tear down the test environment
+     *
+     * @return void
+     */
+    public function tearDown(): void
+    {
+    }
+
 
     /**
      * Changes the fetch mode to the required
@@ -207,49 +276,7 @@ class ADOdbTestCase extends TestCase
         return $db;
     }
 
-    /**
-     * Set up the test environment
-     *
-     * @return void
-     */
-    public function setup(): void
-    {
-
-        global $ADODB_FETCH_MODE;
-
-        $this->adoDriver      = $GLOBALS['ADOdriver'];
-
-        if ($this->createNewConnection) {
-            $this->db             = $this->establishDatabaseConnector();
-            $this->dataDictionary = NewDataDictionary($this->db);
-        } else {
-            $this->db             = $GLOBALS['ADOdbConnection'];
-            if ($GLOBALS['ADOdataDictionary']) {
-                $this->dataDictionary = $GLOBALS['ADOdataDictionary'];
-            }
-        }
-
-        /*
-        * Ensure that the schema cache is flushed for each test.
-        */
-        $this->db->cachedSchemaFlush = true;
-
-        $GLOBALS['testTableName']   = $this->testTableName;
-        $GLOBALS['testIndexName1']  = $this->testIndexName1;
-        $GLOBALS['testIndexName2']  = $this->testIndexName2;
-
-        $ADODB_FETCH_MODE = 0;
-        $this->db->fetchMode = false;
-    }
-
-    /**
-     * Tear down the test environment
-     *
-     * @return void
-     */
-    public function tearDown(): void
-    {
-    }
+    
 
     /**
      * Exwcutes an SQL statement within a transaction and returns
