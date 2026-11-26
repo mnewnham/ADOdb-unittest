@@ -31,37 +31,22 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class DateHandling extends ADOdbTestCase
 {
-    /**
-     * Sets up a flag used from refreshing the table mid-test
-     *
-     * @return void
-     */
-    /**
-     * Set up the test environment
-     *
-     * @return void
-     */
+    
     public function setup(): void
     {
         parent::setup();
         $GLOBALS['ADOdbConnection']->_errorCode = 0;
         $db = $GLOBALS['ADOdbConnection'];
 
-        /*
-        * Refreshes the schema at the start of each process
-        */
-        $tableSchema = sprintf(
-            '%s/DatabaseSetup/%s/date-columns-test.sql',
-            $GLOBALS['unitTestToolsDirectory'],
-            $GLOBALS['SqlProvider']
-        );
-
-        $success = readSqlIntoDatabase($db, $tableSchema);
-
         $db->startTrans();
-           $template = $db->execute('SELECT * FROM date_columns_test WHERE id=-1');
+        $db->execute('DELETE FROM date_columns_test');
+        $db->completeTrans();
+        
+        $db->startTrans();
+        $template = $db->execute('SELECT * FROM date_columns_test WHERE id=-1');
 
         $fields = [
+            'id' => 1,
             'date_field' => date('Y-m-d'),
             'datetime_field' => date('Y-m-d H:i:s'),
             'sqldate_test_field' => date('Y-m-d H:i:s'),
@@ -69,10 +54,10 @@ class DateHandling extends ADOdbTestCase
         ];
 
         $sql = $db->getInsertSql($template, $fields);
-
-        $db->startTrans();
         $result = $db->execute($sql);
+
         $fields = [
+            'id' => 2,
             'date_field' => '1959-08-29',
             'datetime_field' => '1959-08-29 13:15:00',
             'sqldate_test_field' => '1959-08-29 13:15:00',
