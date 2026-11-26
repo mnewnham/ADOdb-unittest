@@ -82,7 +82,15 @@ class TransactionScopeTest extends ADOdbTestCase
         );
 
 
+        if ($GLOBALS['DriverControl']->dictionaryRequireTransactions) {
+            $db->completeTrans();
+        }
+        
         $response = $GLOBALS['ADOdataDictionary']->executeSqlArray($sqlArray);
+        
+        if ($GLOBALS['DriverControl']->dictionaryRequireTransactions) {
+            $db->completeTrans();
+        }
 
     }
 
