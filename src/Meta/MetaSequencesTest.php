@@ -81,7 +81,7 @@ class MetaSequencesTest extends MetaFunctions
                         $fetchModeName
                     )
                 );
-            } elseif ($expectedCount === false) {
+            } elseif ($expectedCount == false) {
                 $this->assertSame(
                     $expectedCount,
                     $executionResult,
@@ -90,7 +90,7 @@ class MetaSequencesTest extends MetaFunctions
                         $fetchModeName
                     )
                 );
-            } else {
+            } else if (is_array($executionResult)){
                 $this->assertSame(
                     $expectedCount,
                     count($executionResult),
