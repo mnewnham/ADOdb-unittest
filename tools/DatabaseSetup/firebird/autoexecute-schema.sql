@@ -11,6 +11,6 @@ RECREATE TABLE AUTOEXECUTE (
     empty_field VARCHAR(240) DEFAULT '',
 	number_run_field INTEGER DEFAULT 0,
 	decimal_eval_field DECIMAL(12,4) DEFAULT 5.0000,
-	varchar_eval_field BIGINT,
+	varchar_eval_field VARCHAR(20),
 	PRIMARY KEY (id)
 );
