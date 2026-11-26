@@ -20,6 +20,8 @@ DROP TABLE IF EXISTS unittest_seq;
 
 DROP TABLE IF EXISTS autoexecute;
 
+DROP TABLE IF EXISTS date_columns_test;
+
 -- Testtable_1 is used to test the basic functionality of the meta functions
 -- It has a variety of data types but contains no data
 CREATE TABLE testtable_1 (
@@ -60,3 +62,37 @@ CREATE TABLE testtable_3 (
 );
 CREATE	UNIQUE INDEX vdx31 ON testtable_3 (varchar_field);
 CREATE UNIQUE INDEX vdx33 ON testtable_3 (number_run_field);
+
+CREATE TABLE date_columns_test (
+	id INTEGER PRIMARY KEY,
+	datetime_field DATETIME,
+	date_field DATE,
+	sqldate_test_field DATETIME,
+	offsetdate_test_field DATETIME
+);
+
+DROP TABLE IF EXISTS blob_storage_table;
+
+CREATE TABLE blob_storage_table (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	integer_field INT(2) DEFAULT 0,
+	blob_field BLOB,
+	clob_field TEXT,
+	varchar_field VARCHAR(20)
+);
+
+DROP TABLE IF EXISTS autoexecute;
+
+CREATE TABLE autoexecute (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	varchar_field VARCHAR(20),
+	date_field DATE,
+	integer_field INT(2) DEFAULT 0,
+	decimal_field decimal(12.2) DEFAULT 0,
+	empty_field VARCHAR(240) DEFAULT '',
+	number_run_field INT(4) DEFAULT 0,
+	decimal_eval_field decimal(12,4) DEFAULT 5,
+	varchar_eval_field VARCHAR(20)
+);
+
+
