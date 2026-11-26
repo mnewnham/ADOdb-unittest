@@ -23,7 +23,6 @@
 namespace MNewnham\ADOdbUnitTest\DateFunctions;
 
 use MNewnham\ADOdbUnitTest\DateFunctions\DateHandling;
-use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Class OffsetDateTest
