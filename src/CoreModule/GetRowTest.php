@@ -82,8 +82,6 @@ class GetRowTest extends ADOdbCoreSetup
 
             list($errno,$errmsg) = $this->assertADOdbError($sql, $bind);
 
-
-
             if ($expectedValue == 1) {
                 switch ($fetchMode) {
                     case 1:
@@ -146,6 +144,10 @@ class GetRowTest extends ADOdbCoreSetup
                     'Out of range record for getRow() should return empty array'
                 );
             }
+
+            $this->db->startTrans();
+            $this->db->completeTrans();
+
         }
     }
 
