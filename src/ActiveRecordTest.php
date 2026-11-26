@@ -389,9 +389,7 @@ class ActiveRecordTest extends ADOdbTestCase
     public function testWriteChildData(): void
     {
 
-
         \ADOdb_Active_Record::TableHasMany('persons', 'children', 'person_id');
-
 
         $person = $GLOBALS['person'] ;//new \person();
 
@@ -408,11 +406,11 @@ class ActiveRecordTest extends ADOdbTestCase
             'Relations of Person should match 1 loaded child'
         );
 
-        $this->db->startTrans();
         $child = end($person->children);
 
         $child->name_first = 'STAN';
 
+        $this->db->startTrans();
         $child->save();
         $this->db->completeTrans();
 
@@ -477,7 +475,7 @@ class ActiveRecordTest extends ADOdbTestCase
 
         $person = new $GLOBALS['person']();
 
-        $result = $person->find('birth_date=' . $this->db->dbDate('1975-03-03'));
+        $result = $person->find('birth_date=' . $this->db->dbDate('1975-03-02'));
 
         $this->assertIsArray(
             $result,
