@@ -34,51 +34,6 @@ class HelperFunctions extends ADOdbTestCase
     protected string $testTableName = 'testtable_3';
 
 
-    /**
-     * Set up the test environment first time
-     *
-     * @return void
-     */
-    public static function setupBeforeClass(): void
-    {
-        $db        = $GLOBALS['ADOdbConnection'];
-
-        if ($GLOBALS['DriverControl']->supportsDropIfExists) {
-            if ($GLOBALS['DriverControl']->dictionaryRequireTransactions) {
-                $db->startTrans();
-            }
-
-            $sql = 'DROP TABLE IF EXISTS autoexecute';
-            $db->execute($sql);
-
-            if ($GLOBALS['DriverControl']->dictionaryRequireTransactions) {
-                $db->completeTrans();
-            }
-        }
-
-        /*
-        *load Data into the table, checking for driver specific loader
-        */
-
-        if ($GLOBALS['DriverControl']->dictionaryRequireTransactions) {
-            $db->startTrans();
-        }
-
-        $tableSchema = sprintf(
-            '%s/DatabaseSetup/%s/autoexecute-schema.sql',
-            $GLOBALS['unitTestToolsDirectory'],
-            $GLOBALS['SqlProvider']
-        );
-
-        /*
-        * Loads the schema based on the DB type
-        */
-        readSqlIntoDatabase($db, $tableSchema);
-
-        if ($GLOBALS['DriverControl']->dictionaryRequireTransactions) {
-            $db->completeTrans();
-        }
-    }
 
     /**
      * Set up the test environment
