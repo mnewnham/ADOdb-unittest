@@ -25,6 +25,14 @@ class DriverControl extends \CoreControl
      */
     public bool $supportsIndexComments = false;
 
+    /**
+     * Do updates to the data dictionary require transactional scope
+     *
+     * @var boolean
+     */
+    public bool $dictionaryRequireTransactions = false;
+
+
 
     /**
      * What the qstr process should return as a quoted string

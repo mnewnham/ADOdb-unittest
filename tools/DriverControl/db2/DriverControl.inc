@@ -59,6 +59,13 @@ class DriverControl extends \CoreControl
     public string $dateField = "TO_CHAR(date_field, 'YYYY-MM-DD HH24:MI:SS')";
 
     /**
+     * How to obtain the entire contents of the datetime_field
+     *
+     * @var string
+     */
+    public string $dateTimeField = "TO_CHAR(datetime_field, 'YYYY-MM-DD HH24:MI:SS')";
+
+    /**
      * How to obtain the entire contents of the sqldate_test_field
      *
      * @var string

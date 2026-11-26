@@ -16,7 +16,7 @@ class DriverControl extends \CoreControl
      *
      * @var integer
      */
-    public int $fetchBothManner = 0;
+    public int $fetchBothManner = self::BOTH_MANNER_ALT_NUM_FIRST;
 
 
     /**
@@ -46,6 +46,34 @@ class DriverControl extends \CoreControl
      * @var string
      */
     public $dateMethodExecutor = 'SELECT %s AS result FROM RDB$DATABASE';
+
+    /**
+     * How to obtain the entire contents of the date_field
+     *
+     * @var string
+     */
+    public string $dateField = "SUBSTRING(date_field, FROM 1 FOR 10)";
+
+    /**
+     * How to obtain the entire contents of the datetime_field
+     *
+     * @var string
+     */
+    public string $dateTimeField = "SUBSTRING(datetime_field, FROM 1 FOR 19)";
+
+    /**
+     * How to obtain the entire contents of the sqldate_test_field
+     *
+     * @var string
+     */
+    public string $sqlDateTestField = "SUBSTRING(datetime_field, FROM 1 FOR 10)";
+
+    /**
+     * How to obtain the entire contents of the offsetdate_test_field
+     *
+     * @var string
+     */
+    public string $offsetDateTestField = "SUBSTRING(offsetdate_test_field, FROM 1 FOR 19)";
 
 
 
