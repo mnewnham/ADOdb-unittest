@@ -123,7 +123,7 @@ class VariablesTest extends ADOdbTestCase
 
         $sql = 'SELECT varchar_field FROM testtable_1 WHERE id<9999';
 
-        list($result, $errno, $errmsg) = $this->executeSqlString($sql);
+        list($result, $errno, $errmsg) = $this->executeSqlString($sql, [], false);
 
         $this->assertEquals(
             -1,
