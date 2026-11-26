@@ -70,3 +70,16 @@ CREATE TABLE testtable_3 (
 );
 CREATE UNIQUE INDEX vdx31 ON testtable_3 (varchar_field);
 CREATE UNIQUE INDEX vdx33 ON testtable_3 (number_run_field);
+
+-- Acts as a test for manipulation of date variables
+DROP TABLE IF EXISTS date_columns_test;
+
+CREATE TABLE date_columns_test (
+	id BIGINT,
+	datetime_field DATETIME,
+	date_field DATE,
+	sqldate_test_field DATETIME,
+	offsetdate_test_field DATETIME,
+	PRIMARY KEY(id)
+	
+);
