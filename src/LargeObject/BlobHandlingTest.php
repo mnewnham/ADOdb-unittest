@@ -67,7 +67,7 @@ class BlobHandlingTest extends ADOdbTestCase
 
         $db = $GLOBALS['ADOdbConnection'];
 
-
+        /*
         if ($GLOBALS['DriverControl']->supportsDropIfExists) {
             if ($GLOBALS['DriverControl']->dictionaryRequireTransactions) {
                 $db->startTrans();
@@ -83,7 +83,7 @@ class BlobHandlingTest extends ADOdbTestCase
 
         /*
         * Load the table to test data length tests
-        */
+        *
         $schemaFile = sprintf(
             '%s/DatabaseSetup/%s/blob-storage-table.sql',
             $GLOBALS['unitTestToolsDirectory'],
@@ -100,7 +100,12 @@ class BlobHandlingTest extends ADOdbTestCase
             $db->completeTrans();
         }
 
+        */
 
+        $db->startTrans();
+        $sql = "DELETE FROM blob_storage_table";
+        $db->execute($sql);
+        $db->completeTrans();
 
         $db->startTrans();
         $sql = "INSERT INTO blob_storage_table (integer_field) VALUES (9002)";
