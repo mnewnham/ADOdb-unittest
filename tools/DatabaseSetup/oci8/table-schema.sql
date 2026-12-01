@@ -104,3 +104,7 @@ CREATE SEQUENCE testtable_3_seq
 
 -- This needs trailing " ;" to trigger the procedure load function
 CREATE OR REPLACE TRIGGER testable_3_t BEFORE insert ON testtable_3 FOR EACH ROW WHEN (NEW.id IS NULL OR NEW.id=0) BEGIN select testtable_3_seq.nextval into :new.id from dual; END; ;
+
+DROP TABLE IF EXISTS no_column_table;
+
+CREATE TABLE no_column_table;

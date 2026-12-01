@@ -96,3 +96,7 @@ CREATE TABLE autoexecute (
 );
 
 
+
+DROP TABLE IF EXISTS no_column_table;
+
+CREATE TABLE no_column_table;

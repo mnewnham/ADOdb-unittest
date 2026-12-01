@@ -75,3 +75,5 @@ CREATE	UNIQUE INDEX vdx33 ON testtable_3 (number_run_field);
 --        NEW.id = NEXT VALUE FOR testtable_3_seq;
 --END;
 -- <<
+
+RECREATE TABLE no_column_table;

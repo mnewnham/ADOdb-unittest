@@ -83,3 +83,7 @@ CREATE TABLE date_columns_test (
 	PRIMARY KEY(id)
 	
 );
+
+DROP TABLE IF EXISTS no_column_table;
+
+CREATE TABLE no_column_table;

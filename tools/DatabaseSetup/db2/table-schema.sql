@@ -74,3 +74,7 @@ CREATE TABLE testtable_3 (
 );
 CREATE	UNIQUE INDEX vdx31 ON testtable_3 (varchar_field);
 CREATE	UNIQUE INDEX vdx33 ON testtable_3 (number_run_field);
+
+DROP TABLE IF EXISTS no_column_table;
+
+CREATE TABLE no_column_table;

@@ -63,3 +63,5 @@ CREATE TABLE testtable_3 (
 	UNIQUE INDEX vdx31 (varchar_field),
 	UNIQUE INDEX vdx33 (number_run_field)
 ) ENGINE=INNODB;
+
+

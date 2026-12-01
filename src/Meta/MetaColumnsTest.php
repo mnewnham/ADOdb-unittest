@@ -234,4 +234,31 @@ class MetaColumnsTest extends MetaFunctions
             )
         );
     }
+
+    /**
+     * Test 1 for {@see ADODConnection::metaColumns()]
+     * Checks that a table with no columns is reported
+     * correctly
+     *
+     * @return void
+     */
+    public function testEmptyTableTest(): void {
+
+        $mt = $this->db->validateMetaTable('no_column_test');
+        if (!$mt) {
+            $this->markTestSkipped(
+                'Database does not support creation of tables with no columns'
+            );
+        }
+
+        $executionResult = $this->db->metaColumns('no_column_test');
+        list($errno, $errmsg) = $this->assertADOdbError('metaColumns()');
+
+        $this->assertIsArray(
+            $executionResult,
+            'Retrieving Metacolumns no_column_table should have returned an empty array. ' . 
+            'Some drivers will not report the existence of empty tables.'
+        );
+
+    }
 }
