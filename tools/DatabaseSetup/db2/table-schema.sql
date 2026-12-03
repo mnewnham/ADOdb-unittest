@@ -42,7 +42,7 @@ CREATE TABLE TESTTABLE_1 (
 	date_field DATE DEFAULT CURRENT DATE,
 	integer_field SMALLINT NOT NULL DEFAULT 0,
 	decimal_field DECIMAL(12,2) DEFAULT 0,
-	boolean_field SMALLINT DEFAULT 0,
+	boolean_field BOOLEAN DEFAULT FALSE,
     empty_field VARCHAR(240) DEFAULT '',
 	number_run_field INTEGER NOT NULL DEFAULT 0,
 	blob_field BLOB,
@@ -67,7 +67,7 @@ CREATE TABLE testtable_3 (
 	date_field DATE DEFAULT CURRENT DATE,
 	integer_field SMALLINT NOT NULL DEFAULT 0,
 	decimal_field DECIMAL(12,2) DEFAULT 0,
-	boolean_field SMALLINT DEFAULT 0,
+	boolean_field BOOLEAN DEFAULT FALSE,
     empty_field VARCHAR(240) DEFAULT '',
 	number_run_field INTEGER NOT NULL DEFAULT 0,
 	blob_field BLOB
@@ -75,6 +75,18 @@ CREATE TABLE testtable_3 (
 CREATE	UNIQUE INDEX vdx31 ON testtable_3 (varchar_field);
 CREATE	UNIQUE INDEX vdx33 ON testtable_3 (number_run_field);
 
-DROP TABLE IF EXISTS no_column_table;
+-- DROP TABLE IF EXISTS no_column_table;
 
-CREATE TABLE no_column_table;
+-- CREATE TABLE no_column_table;
+
+-- Acts as a test for manipulation of date variables
+DROP TABLE IF EXISTS date_columns_test;
+
+CREATE TABLE date_columns_test (
+	id INTEGER NOT NULL,
+	datetime_field DATETIME,
+	date_field DATE,
+	sqldate_test_field DATETIME,
+	offsetdate_test_field DATETIME
+	
+);

@@ -105,6 +105,21 @@ CREATE SEQUENCE testtable_3_seq
 -- This needs trailing " ;" to trigger the procedure load function
 CREATE OR REPLACE TRIGGER testable_3_t BEFORE insert ON testtable_3 FOR EACH ROW WHEN (NEW.id IS NULL OR NEW.id=0) BEGIN select testtable_3_seq.nextval into :new.id from dual; END; ;
 
-DROP TABLE IF EXISTS no_column_table;
+-- DROP TABLE IF EXISTS no_column_table;
 
-CREATE TABLE no_column_table;
+-- CREATE TABLE no_column_table;
+
+-- Acts as a test for manipulation of date variables
+DROP SEQUENCE IF EXISTS date_columns_test_seq;
+DROP TABLE IF EXISTS date_columns_test;
+
+
+CREATE TABLE date_columns_test (
+	id INTEGER NOT NULL,
+	datetime_field TIMESTAMP,
+	date_field DATE,
+	sqldate_test_field TIMESTAMP,
+	offsetdate_test_field TIMESTAMP
+	
+);
+

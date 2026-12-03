@@ -2,7 +2,7 @@
 DROP TABLE IF EXISTS date_columns_test;
 
 CREATE TABLE date_columns_test (
-	id INTEGER NOT NULL GENERATED ALWAYS AS IDENTITY (START WITH 1 INCREMENT BY 1),
+	id INTEGER NOT NULL,
 	datetime_field DATETIME,
 	date_field DATE,
 	sqldate_test_field DATETIME,
