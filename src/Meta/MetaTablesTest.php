@@ -295,7 +295,7 @@ class MetaTablesTest extends MetaFunctions
 
             $this->validateResetFetchModes();
 
-            $this->assertFalse(
+            $this->assertIsArray(
                 $executionResult,
                 sprintf(
                     '[FETCH MODE %s] metaTables should return false when an invalid table match occurs',

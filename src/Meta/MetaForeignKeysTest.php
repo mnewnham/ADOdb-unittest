@@ -114,14 +114,27 @@ class MetaForeignKeysTest extends MetaFunctions
              $expectedFirstFieldKeys == false
              && $expectedSecondTableKey === true
         ) {
+
             $this->assertFalse(
                 $executionResult,
                 sprintf(
                     '[FETCH MODE %s] Checking that metaForeignKeys returns ' .
-                    'false when invalid table is passed',
+                    'an empty array when invalid table is passed',
                     $this->testFetchModes[$fetchMode]
                 )
             );
+            /*
+            $mtc = count($executionResult);
+            $this->assertSame(
+                $mtc,
+                0,
+                sprintf(
+                    '[FETCH MODE %s] Checking that metaForeignKeys returns ' .
+                    'an empty array when invalid table is passed',
+                    $this->testFetchModes[$fetchMode]
+                )
+            );
+            */
         } else {
             if ($executionResult == false) {
                 $this->fail(

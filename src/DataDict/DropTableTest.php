@@ -69,9 +69,11 @@ class DropTableTest extends DataDictFunctions
         $hasMetaTable = $this->db->metaTables('T', false, $this->testTableName);
 
 
-        $this->assertFalse(
+        $this->assertArrayNotHasKey(
+            0,
             $hasMetaTable,
             'Testing dropTableSQL - table should no longer exist'
         );
+
     }
 }
