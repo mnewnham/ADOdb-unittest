@@ -191,11 +191,11 @@ class SequenceTest extends ADOdbTestCase
      *
      * @return void
      */
-    public function getNextGenID(): void
+    public function testGetNextGenID(): void
     {
 
 
-        $nextId = $this->db->GenID('unittest_genid_no');
+        $nextId = $this->db->genID('unittest_genid_no');
 
         list($errno, $errmsg) = $this->assertADOdbError('genID()');
 
@@ -205,6 +205,29 @@ class SequenceTest extends ADOdbTestCase
             'GenID should return the next value of 51 in the sequence'
         );
     }
+
+    /**
+     * Tests the genID() method
+     *
+     * @see https://adodb.org/dokuwiki/doku.php?id=v5:reference:connection:genid
+     *
+     * @return void
+     */
+    public function testGetOneMoreGenID(): void
+    {
+
+
+        $nextId = $this->db->genID('unittest_genid_no');
+
+        list($errno, $errmsg) = $this->assertADOdbError('genID()');
+
+        $this->assertSame(
+            52,
+            $nextId,
+            'GenID should return the next value of 52 in the sequence'
+        );
+    }
+
 
     /**
      * Test for {@see ADODConnection::DropSequence()}
