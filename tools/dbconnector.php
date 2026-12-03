@@ -316,6 +316,12 @@ if (substr($adoDriver, 0, 3) == 'pdo') {
 $db = newAdoConnection($loadDriver);
 $db->debug = $credentials['debug'];
 
+if (!$credentials['debug']) {
+    $db->stdOutputDebugging = false;
+} else {
+    $db->stdOutputDebugging = true;
+}
+
 if ($credentials['parameters']) {
     $p = explode(';', $credentials['parameters']);
     $p = array_filter($p);
@@ -383,7 +389,13 @@ PHP Version: " . PHP_VERSION . "
 Connected to profile: $adoProfile
 Connected to driver: $adoDriver
 Casing is set to {$casingDescriptions[$ADOdbSettings['casing']]}
+Server Information
+------------------
 ";
+print_r($db->serverInfo());
+print "
+";
+
 
 /*
 * This is now available to unittests. The caching section will need this info
@@ -521,6 +533,7 @@ if (file_exists($driverControl)) {
 
 print "Driver Control File: $driverControl
 ";
+
 
 
 /**
