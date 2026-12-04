@@ -96,10 +96,6 @@ class SequenceTest extends ADOdbTestCase
 
     public function setup(): void
     {
-        if ($GLOBALS['DriverControl']->hasInternalSequences == false) {
-            $this->markTestSkipped('Driver does not support true sequences');
-            return;
-        }
 
         parent::setup();
     }
