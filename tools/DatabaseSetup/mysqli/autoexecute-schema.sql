@@ -1,7 +1,7 @@
--- DROP TABLE IF EXISTS autoexecute;
+DROP TABLE IF EXISTS autoexecute;
 
 CREATE TABLE autoexecute (
-	id INT NOT NULL AUTO_INCREMENT,
+	id INT NOT NULL,
 	varchar_field VARCHAR(20),
 	date_field DATE,
 	integer_field INT(2) DEFAULT 0,
