@@ -131,7 +131,39 @@ class SqlDateTest extends DateHandling
                 'date field identified by the format string [ ' . $format . ' ]. ' .
                 ' The raw value of the field is [' . $row[1] . ']';
                 break;
+            case 4:
+                $sql = "SELECT id,{$GLOBALS['DriverControl']->dateTimeField}
+                        FROM date_columns_test 
+                        WHERE datetime_field IS NOT NULL ";
 
+                $this->db->storeFetchModes();
+                $this->db->setFetchMode(ADODB_FETCH_NUM);
+
+                $result = $this->db->selectLimit($sql, 1);
+                $baseData = $result->fetchRow();
+
+                $this->db->restoreFetchModes();
+
+                $this->assertIsArray(
+                    $baseData,
+                    'Locating date_columns_test record with non-null datetime_field failed'
+                );
+                list($errno, $errmsg) = $this->assertADOdbError($sql);
+
+                if ($format == 'Q') {
+                    $expected = ceil((new \DateTime($baseData[1]))->format('n') / 3);
+                } else {
+                    $expected = date($format, strtotime($baseData[1]));
+                }
+
+                $dtSql =  $this->db->sqlDate($format, 'datetime_field\');SELECT VERSION();');
+
+                $this->assertEmpty(
+                    $dtSql,
+                    'Generated SQL should be empty when generating invalid Object name with injection attempt'
+                );
+                return;
+                break;
             default:
                 $this->fail("Invalid test method: $testMethod");
         }
@@ -217,6 +249,12 @@ class SqlDateTest extends DateHandling
             'Now Week Of Year' => [3, 'W', null],
             'Now Quarter Of Year' => [3, 'Q', null],
             'Now 2 Digit Second Of Minute' => [3, 's', null, 5],
+
+            'Now 4 Digit Year + Non compliant format' => [4, 'Y', null],
+            'Now 2 Digit Month + Non compliant format' => [4, 'm', null],
+            'Now 3 Char Month + Non compliant format' => [4, 'M', null],
         ];
     }
+
+
 }
