@@ -35,7 +35,7 @@ class DateHandling extends ADOdbTestCase
     public function setup(): void
     {
         parent::setup();
-        $GLOBALS['ADOdbConnection']->_errorCode = 0;
+        $GLOBALS['ADOdbConnection']->nativeErrorCode = 0;
         $db = $GLOBALS['ADOdbConnection'];
 
         $db->startTrans();

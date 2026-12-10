@@ -58,7 +58,7 @@ class ReturningIdTest extends ADOdbTestCase
             return;
         }
 
-        $info = $db->ServerInfo();
+        $info = $db->serverInfo();
         if (stripos($info['description'], 'mariadb') === false) {
             return;
         }
@@ -114,7 +114,7 @@ class ReturningIdTest extends ADOdbTestCase
             );
         }
 
-        $info = $db->ServerInfo();
+        $info = $db->serverInfo();
         if (stripos($info['description'], 'mariadb') === false) {
             $this->markTestSkipped('INSERT ... RETURNING requires MariaDB');
         }
@@ -145,8 +145,8 @@ class ReturningIdTest extends ADOdbTestCase
         $this->assertSame(1062, $db->ErrorNo(), 'ErrorNo() must report the duplicate-key error');
         $this->assertStringContainsString(
             'Duplicate entry',
-            $db->ErrorMsg(),
-            'ErrorMsg() must report the duplicate-key error'
+            $db->errorMsg(),
+            'errorMsg() must report the duplicate-key error'
         );
 
         $count = $db->GetOne(
@@ -169,7 +169,7 @@ class ReturningIdTest extends ADOdbTestCase
 
         $this->assertFalse($rs);
         $this->assertSame(1062, $db->ErrorNo());
-        $this->assertStringContainsString('Duplicate entry', $db->ErrorMsg());
+        $this->assertStringContainsString('Duplicate entry', $db->errorMsg());
     }
 
     /**
@@ -185,7 +185,7 @@ class ReturningIdTest extends ADOdbTestCase
         );
 
         $this->assertNotFalse($rs);
-        $row = $rs->FetchRow();
+        $row = $rs->fetchRow();
         $this->assertSame(2, (int) $row['id']);
     }
 }

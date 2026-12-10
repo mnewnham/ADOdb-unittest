@@ -369,8 +369,8 @@ class ADOdbTestCase extends TestCase
 
         $errno = $errno ? $errno : 0;
 
-        $db->_errorCode = 0;
-        $db->_errorMsg = '';
+        $db->nativeErrorCode = 0;
+        $db->nativeErrorMsg = '';
 
         $transOff = $db->transOff;
 
